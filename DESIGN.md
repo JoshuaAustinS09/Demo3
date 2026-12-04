@@ -110,6 +110,13 @@ Digunakan untuk teks antarmuka dan konten operasional:
 | **Mobile** | Menggunakan *navigation drawer* atau navigasi yang ringkas; kartu KPI tersusun vertikal. |
 | **Tabel & Grafik** | Tabel tetap nyaman digunakan di layar kecil (horizontal scroll terkontrol atau layout adaptif); grafik menyesuaikan lebar kontainer secara otomatis. |
 
+### Aturan Wajib Tampilan HP (Mobile-Friendly)
+Seluruh halaman dan fitur **wajib** dirancang agar tetap bagus, rapi, dan nyaman digunakan saat dibuka di HP (`360px`–`430px`):
+- **Bebas *horizontal overflow*:** Halaman tidak boleh melebar ke samping; seluruh konten harus pas di dalam lebar layar HP.
+- **Kontrol nyaman disentuh:** Tombol, item navigasi, dan input formulir memiliki ukuran serta jarak yang nyaman untuk interaksi layar sentuh.
+- **Form, Filter, & Dialog adaptif:** Filter bar, action bar, dan modal/dialog otomatis tersusun vertikal (*stack*) dan tidak terpotong di layar sempit.
+- **Tabel & Grafik ramah HP:** Tabel dibungkus kontainer dengan scroll horizontal terkontrol (atau tampilan kartu di mobile), dan grafik Recharts menyesuaikan lebar layar tanpa label bertumpuk.
+
 ---
 
 ## 5. Komponen Antarmuka (UI Inventory)

@@ -10,8 +10,11 @@ export type ReportPeriod =
 
 export interface DemoWorkspace {
   id: string;
+  user_id: string;
   name: string;
+  business_profile: string;
   currency: string;
+  default_report_period: ReportPeriod;
   created_at: string;
 }
 

@@ -37,8 +37,14 @@ Dokumen ini mengatur cara kerja, standar kualitas, disiplin pengembangan, dan at
 - **TypeScript ketat:** Gunakan TypeScript dengan benar; hindari penggunaan tipe `any` yang tidak diperlukan.
 - **Tidak ada perhitungan keuangan hardcoded di UI:** Seluruh ringkasan dan grafik harus dihitung dari data transaksi aktual di database menggunakan aturan pada [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 - **Reusable & bersih:** Gunakan komponen bersama yang konsisten, hindari duplikasi kode, hapus *import* dan variabel yang tidak terpakai, serta tangani error secara eksplisit.
+- **Wajib Mobile-Friendly & Responsif:** Setiap halaman, komponen, tabel, grafik, formulir, dan dialog **harus dapat dibuka dengan baik di HP** (tetap responsif, rapi, tanpa terpotong atau *horizontal overflow* halaman, serta nyaman dioperasikan di layar sentuh).
 - **Jangan ubah arsitektur atau skema database secara diam-diam:** Jelaskan alasan teknis dan minta persetujuan sebelum melakukan perubahan arsitektur besar atau mengubah skema database.
 - **Sinkronisasi dokumentasi:** Perbarui dokumen `.md` terkait apabila ada perubahan arsitektur atau status tugas yang telah disetujui.
+
+### 2.3 Alur Pengujian & Deployment Langsung ke Vercel
+- **Tanpa pengujian dev server lokal:** Setiap perubahan atau fitur yang selesai **tidak diuji melalui server lokal (`localhost`)**, melainkan langsung di-deploy ke **Vercel** untuk pengujian.
+- **Validasi sebelum deploy:** Sebelum melakukan deploy ke Vercel, wajib pastikan `npm run typecheck` dan `npm run build` berhasil tanpa error agar deployment tidak gagal.
+- **Pengujian di Vercel:** Setelah deployment Vercel berhasil, lakukan pengujian fungsional, integrasi, dan responsivitas (termasuk tampilan HP) langsung pada hasil deployment Vercel tersebut.
 
 ---
 
@@ -105,8 +111,9 @@ Setiap selesai mengerjakan satu fitur, laporkan dengan format berikut:
 ### 3.4 Definition of Done (DoD)
 Sebuah fitur dianggap selesai hanya jika seluruh poin berikut terpenuhi:
 - [ ] Fungsionalitas yang diminta telah diimplementasikan.
-- [ ] UI sesuai dengan [`DESIGN.md`](./DESIGN.md).
+- [ ] UI sesuai dengan [`DESIGN.md`](./DESIGN.md) dan telah dipastikan tampil rapi serta responsif di **HP (mobile)**, tablet, dan desktop.
 - [ ] Pemeriksaan TypeScript dan build berhasil tanpa error.
+- [ ] Perubahan telah di-deploy ke **Vercel** (tanpa pengujian dev server lokal) dan diuji pada hasil deployment Vercel.
 - [ ] Fungsionalitas terkait dan *edge cases* telah diuji.
 - [ ] Seluruh bug yang ditemukan telah diperbaiki dan diuji ulang.
 - [ ] *Regression testing* yang relevan berhasil.

@@ -20,11 +20,11 @@ Dokumen ini berisi daftar tugas pengembangan **Finora – Sistem Manajemen Keuan
 ---
 
 ## Phase 2: Database & Authentication
-- [ ] Konfigurasi proyek Supabase dan environment variables (`.env.example` & `.env`, tanpa Service Role Key di frontend).
-- [ ] Membuat skema database PostgreSQL (`demo_workspaces`, `categories`, `transactions`) beserta constraints dan indexes.
-- [ ] Implementasi Supabase Anonymous Authentication dan alur pemulihan sesi.
-- [ ] Konfigurasi pembuatan workspace otomatis saat pengunjung baru masuk.
-- [ ] Implementasi kebijakan **Row Level Security (RLS)** untuk isolasi workspace.
+- [x] Konfigurasi proyek Supabase dan environment variables (`.env.example` & `.env`, tanpa Service Role Key di frontend).
+- [x] Membuat skema database PostgreSQL (`demo_workspaces`, `categories`, `transactions`) beserta constraints dan indexes.
+- [x] Implementasi Supabase Anonymous Authentication dan alur pemulihan sesi.
+- [x] Konfigurasi pembuatan workspace otomatis saat pengunjung baru masuk.
+- [x] Implementasi kebijakan **Row Level Security (RLS)** untuk isolasi workspace.
 - [ ] Menguji isolasi workspace (Pengunjung A tidak dapat mengakses/mengubah data Pengunjung B) dan pemeriksaan bug Phase 2.
 
 ---
