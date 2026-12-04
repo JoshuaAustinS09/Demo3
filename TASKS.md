@@ -40,14 +40,14 @@ Dokumen ini berisi daftar tugas pengembangan **Finora – Sistem Manajemen Keuan
 ---
 
 ## Phase 4: Dashboard & Analytics
-- [ ] Implementasi utilitas perhitungan keuangan murni (Total Income, Total Expenses, Net Income, Total Transaksi) tanpa floating-point error.
-- [ ] Implementasi kartu ringkasan keuangan di Dashboard berdasarkan data aktual database.
-- [ ] Implementasi grafik perbandingan pemasukan dan pengeluaran (Recharts).
-- [ ] Implementasi grafik/visualisasi distribusi pengeluaran berdasarkan kategori.
-- [ ] Implementasi grafik tren keuangan bulanan.
-- [ ] Implementasi daftar Transaksi Terbaru dengan navigasi ke halaman Transactions.
-- [ ] Implementasi filter periode laporan (default: *This Month*) yang memperbarui seluruh KPI & grafik.
-- [ ] Pemeriksaan bug Phase 4 (konsistensi angka, periode kosong bernilai 0, responsivitas grafik).
+- [x] Implementasi utilitas perhitungan keuangan murni (Total Income, Total Expenses, Net Income, Total Transaksi) tanpa floating-point error.
+- [x] Implementasi kartu ringkasan keuangan di Dashboard berdasarkan data aktual database.
+- [x] Implementasi grafik perbandingan pemasukan dan pengeluaran (Recharts).
+- [x] Implementasi grafik/visualisasi distribusi pengeluaran berdasarkan kategori.
+- [x] Implementasi grafik tren keuangan bulanan.
+- [x] Implementasi daftar Transaksi Terbaru dengan navigasi ke halaman Transactions.
+- [x] Implementasi filter periode laporan (default: *This Month*) yang memperbarui seluruh KPI & grafik.
+- [x] Pemeriksaan bug Phase 4 (konsistensi angka, periode kosong bernilai 0, responsivitas grafik).
 
 ---
 

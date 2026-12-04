@@ -79,6 +79,42 @@ export async function listTransactions(
   };
 }
 
+export async function listTransactionsForAnalytics(
+  workspaceId: string,
+  dateFrom: string | null,
+  dateTo: string | null,
+): Promise<TransactionWithCategory[]> {
+  const supabase = getSupabaseClient();
+
+  let query = supabase
+    .from("transactions")
+    .select(
+      "id, workspace_id, category_id, description, amount, type, date, notes, created_at, updated_at, category:categories(id, name, type, color)",
+    )
+    .eq("workspace_id", workspaceId)
+    .order("date", { ascending: false })
+    .order("created_at", { ascending: false });
+
+  if (dateFrom) {
+    query = query.gte("date", dateFrom);
+  }
+  if (dateTo) {
+    query = query.lte("date", dateTo);
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    throw new Error(`Gagal memuat data analitik transaksi: ${error.message}`);
+  }
+
+  return (data ?? []).map((row) => ({
+    ...(row as unknown as Omit<TransactionWithCategory, "amount"> & {
+      amount: number | string;
+    }),
+    amount: Number(row.amount),
+  }));
+}
+
 export async function createTransaction(
   workspaceId: string,
   payload: UpsertTransactionPayload,
