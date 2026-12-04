@@ -42,12 +42,12 @@ export function TransactionTable({
 
   const renderSortIcon = (col: "date" | "amount") => {
     if (filters.sortBy !== col) {
-      return <ArrowUpDown className="h-3.5 w-3.5 text-[#94A3B8]" />;
+      return <ArrowUpDown className="h-3.5 w-3.5 text-[#6B7280]" />;
     }
     return filters.sortOrder === "asc" ? (
-      <ArrowUp className="h-3.5 w-3.5 text-[#2563EB]" />
+      <ArrowUp className="h-3.5 w-3.5 text-[#7B78FF]" />
     ) : (
-      <ArrowDown className="h-3.5 w-3.5 text-[#2563EB]" />
+      <ArrowDown className="h-3.5 w-3.5 text-[#7B78FF]" />
     );
   };
 
@@ -55,20 +55,20 @@ export function TransactionTable({
     <div className="space-y-4">
       {/* Mobile Card List (< md) */}
       <div className="space-y-3 md:hidden">
-        <div className="flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#64748B]">
+        <div className="flex items-center justify-between rounded-xl border border-[#2E3038] bg-[#1E1F24] px-3 py-2 text-xs text-[#9CA3AF]">
           <span>Urutkan:</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onSortChange("date")}
-              className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-[#334155] hover:bg-[#F1F5F9]"
+              className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-[#F8FAFC] hover:bg-[#262830]"
             >
               Tanggal {renderSortIcon("date")}
             </button>
             <button
               type="button"
               onClick={() => onSortChange("amount")}
-              className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-[#334155] hover:bg-[#F1F5F9]"
+              className="inline-flex items-center gap-1 rounded px-2 py-1 font-medium text-[#F8FAFC] hover:bg-[#262830]"
             >
               Nominal {renderSortIcon("amount")}
             </button>
@@ -78,20 +78,20 @@ export function TransactionTable({
         {items.map((tx) => (
           <div
             key={tx.id}
-            className="rounded-lg border border-[#E2E8F0] bg-white p-4"
+            className="rounded-xl border border-[#2E3038] bg-[#1E1F24] p-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-[#172B4D]">
+                <p className="truncate text-sm font-semibold text-[#F8FAFC]">
                   {tx.description}
                 </p>
-                <p className="mt-0.5 text-xs text-[#64748B]">
+                <p className="mt-0.5 text-xs text-[#6B7280]">
                   {formatDate(tx.date)}
                 </p>
               </div>
               <p
                 className={`shrink-0 font-display text-sm font-bold tabular-nums ${
-                  tx.type === "Income" ? "text-[#16A34A]" : "text-[#DC2626]"
+                  tx.type === "Income" ? "text-[#22C55E]" : "text-[#EF4444]"
                 }`}
               >
                 {tx.type === "Income" ? "+" : "-"}
@@ -100,18 +100,18 @@ export function TransactionTable({
             </div>
 
             {tx.notes ? (
-              <p className="mt-2 line-clamp-2 text-xs text-[#64748B]">
+              <p className="mt-2 line-clamp-2 text-xs text-[#9CA3AF]">
                 {tx.notes}
               </p>
             ) : null}
 
-            <div className="mt-3 flex items-center justify-between border-t border-[#E2E8F0] pt-3">
+            <div className="mt-3 flex items-center justify-between border-t border-[#2E3038] pt-3">
               <div className="flex items-center gap-2">
                 <Badge variant={tx.type === "Income" ? "income" : "expense"}>
                   {tx.type}
                 </Badge>
                 {tx.category ? (
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#334155]">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA3AF]">
                     <span
                       className="h-2.5 w-2.5 rounded-full"
                       style={{ backgroundColor: tx.category.color }}
@@ -136,7 +136,7 @@ export function TransactionTable({
                   size="icon"
                   variant="ghost"
                   aria-label={`Hapus ${tx.description}`}
-                  className="text-[#DC2626] hover:bg-[#FEE2E2] hover:text-[#DC2626]"
+                  className="text-[#EF4444] hover:bg-[#EF4444]/15 hover:text-[#EF4444]"
                   onClick={() => onDelete(tx)}
                 >
                   <Trash2 className="h-4 w-4" />
@@ -148,16 +148,16 @@ export function TransactionTable({
       </div>
 
       {/* Desktop & Tablet Table (>= md) */}
-      <div className="hidden overflow-hidden rounded-lg border border-[#E2E8F0] bg-white md:block">
+      <div className="hidden overflow-hidden rounded-xl border border-[#2E3038] bg-[#1E1F24] md:block">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-xs font-medium uppercase tracking-wider text-[#64748B]">
+              <tr className="border-b border-[#2E3038] bg-[#262830] text-xs font-medium uppercase tracking-wider text-[#9CA3AF]">
                 <th className="px-4 py-3">
                   <button
                     type="button"
                     onClick={() => onSortChange("date")}
-                    className="inline-flex items-center gap-1.5 font-medium text-[#334155] hover:text-[#172B4D]"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#F8FAFC] hover:text-[#7B78FF]"
                   >
                     Tanggal
                     {renderSortIcon("date")}
@@ -170,7 +170,7 @@ export function TransactionTable({
                   <button
                     type="button"
                     onClick={() => onSortChange("amount")}
-                    className="inline-flex items-center gap-1.5 font-medium text-[#334155] hover:text-[#172B4D]"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#F8FAFC] hover:text-[#7B78FF]"
                   >
                     Nominal
                     {renderSortIcon("amount")}
@@ -179,28 +179,28 @@ export function TransactionTable({
                 <th className="px-4 py-3 text-right">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#2E3038]">
               {items.map((tx) => (
                 <tr
                   key={tx.id}
-                  className="transition-colors hover:bg-[#F8FAFC]"
+                  className="transition-colors hover:bg-[#262830]/60"
                 >
-                  <td className="whitespace-nowrap px-4 py-3 text-[#334155]">
+                  <td className="whitespace-nowrap px-4 py-3 text-[#9CA3AF]">
                     {formatDate(tx.date)}
                   </td>
                   <td className="px-4 py-3">
-                    <p className="font-medium text-[#172B4D]">
+                    <p className="font-medium text-[#F8FAFC]">
                       {tx.description}
                     </p>
                     {tx.notes ? (
-                      <p className="mt-0.5 truncate max-w-xs text-xs text-[#64748B]">
+                      <p className="mt-0.5 max-w-xs truncate text-xs text-[#6B7280]">
                         {tx.notes}
                       </p>
                     ) : null}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
                     {tx.category ? (
-                      <span className="inline-flex items-center gap-2 text-[#334155]">
+                      <span className="inline-flex items-center gap-2 text-[#9CA3AF]">
                         <span
                           className="h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: tx.category.color }}
@@ -208,7 +208,7 @@ export function TransactionTable({
                         {tx.category.name}
                       </span>
                     ) : (
-                      <span className="text-[#94A3B8]">-</span>
+                      <span className="text-[#6B7280]">-</span>
                     )}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3">
@@ -221,8 +221,8 @@ export function TransactionTable({
                   <td
                     className={`whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums ${
                       tx.type === "Income"
-                        ? "text-[#16A34A]"
-                        : "text-[#DC2626]"
+                        ? "text-[#22C55E]"
+                        : "text-[#EF4444]"
                     }`}
                   >
                     {tx.type === "Income" ? "+" : "-"}
@@ -244,7 +244,7 @@ export function TransactionTable({
                         size="icon"
                         variant="ghost"
                         aria-label={`Hapus ${tx.description}`}
-                        className="text-[#DC2626] hover:bg-[#FEE2E2] hover:text-[#DC2626]"
+                        className="text-[#EF4444] hover:bg-[#EF4444]/15 hover:text-[#EF4444]"
                         onClick={() => onDelete(tx)}
                       >
                         <Trash2 className="h-4 w-4" />
@@ -259,8 +259,8 @@ export function TransactionTable({
       </div>
 
       {/* Pagination Bar */}
-      <div className="flex flex-col items-center justify-between gap-3 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3 text-sm sm:flex-row">
-        <p className="text-xs text-[#64748B] tabular-nums">
+      <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-[#2E3038] bg-[#1E1F24] px-4 py-3 text-sm sm:flex-row">
+        <p className="text-xs tabular-nums text-[#9CA3AF]">
           Menampilkan {startIndex}–{endIndex} dari {total} transaksi
         </p>
         <div className="flex items-center gap-2">
@@ -274,7 +274,7 @@ export function TransactionTable({
             <ChevronLeft className="h-4 w-4" />
             Sebelumnya
           </Button>
-          <span className="px-2 text-xs font-medium tabular-nums text-[#334155]">
+          <span className="px-2 text-xs font-medium tabular-nums text-[#F8FAFC]">
             Hal {filters.page} / {totalPages}
           </span>
           <Button

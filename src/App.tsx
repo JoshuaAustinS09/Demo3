@@ -22,7 +22,7 @@ export function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
-        <Toaster position="top-right" richColors closeButton />
+        <Toaster theme="dark" position="top-right" richColors closeButton />
       </BrowserRouter>
     </WorkspaceProvider>
   );

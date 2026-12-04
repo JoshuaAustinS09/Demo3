@@ -16,24 +16,25 @@ interface SummaryCardsProps {
 export function SummaryCards({ summary, currency }: SummaryCardsProps) {
   const netColor =
     summary.netIncome > 0
-      ? "text-[#16A34A]"
+      ? "text-[#22C55E]"
       : summary.netIncome < 0
-        ? "text-[#DC2626]"
-        : "text-[#172B4D]";
+        ? "text-[#EF4444]"
+        : "text-[#F8FAFC]";
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <Card>
+      {/* Highlighted Primary KPI Card */}
+      <Card className="border-white bg-white text-[#121316]">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-[#64748B]">
+          <CardTitle className="text-sm font-medium text-[#6B7280]">
             Total Pemasukan
           </CardTitle>
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#DCFCE7] text-[#16A34A]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7B78FF]/15 text-[#7B78FF]">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </CardHeader>
         <CardContent>
-          <p className="font-display text-2xl font-bold tabular-nums text-[#16A34A]">
+          <p className="font-display text-2xl font-bold tabular-nums text-[#121316]">
             {formatCurrency(summary.totalIncome, currency)}
           </p>
         </CardContent>
@@ -41,15 +42,15 @@ export function SummaryCards({ summary, currency }: SummaryCardsProps) {
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-[#64748B]">
+          <CardTitle className="text-sm font-medium text-[#9CA3AF]">
             Total Pengeluaran
           </CardTitle>
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#FEE2E2] text-[#DC2626]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EF4444]/15 text-[#EF4444]">
             <ArrowDownRight className="h-4 w-4" />
           </span>
         </CardHeader>
         <CardContent>
-          <p className="font-display text-2xl font-bold tabular-nums text-[#DC2626]">
+          <p className="font-display text-2xl font-bold tabular-nums text-[#EF4444]">
             {formatCurrency(summary.totalExpenses, currency)}
           </p>
         </CardContent>
@@ -57,10 +58,10 @@ export function SummaryCards({ summary, currency }: SummaryCardsProps) {
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-[#64748B]">
+          <CardTitle className="text-sm font-medium text-[#9CA3AF]">
             Net Income
           </CardTitle>
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#DBEAFE] text-[#2563EB]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#22C55E]/15 text-[#22C55E]">
             <TrendingUp className="h-4 w-4" />
           </span>
         </CardHeader>
@@ -73,15 +74,15 @@ export function SummaryCards({ summary, currency }: SummaryCardsProps) {
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium text-[#64748B]">
+          <CardTitle className="text-sm font-medium text-[#9CA3AF]">
             Total Transaksi
           </CardTitle>
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#F1F5F9] text-[#334155]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F48C64]/15 text-[#F48C64]">
             <Receipt className="h-4 w-4" />
           </span>
         </CardHeader>
         <CardContent>
-          <p className="font-display text-2xl font-bold tabular-nums text-[#172B4D]">
+          <p className="font-display text-2xl font-bold tabular-nums text-[#F8FAFC]">
             {summary.transactionCount}
           </p>
         </CardContent>

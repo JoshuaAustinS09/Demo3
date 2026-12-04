@@ -7,11 +7,11 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        neutral: "bg-[#F1F5F9] text-[#334155]",
-        income: "bg-[#DCFCE7] text-[#16A34A]",
-        expense: "bg-[#FEE2E2] text-[#DC2626]",
-        warning: "bg-[#FEF3C7] text-[#D97706]",
-        primary: "bg-[#DBEAFE] text-[#2563EB]",
+        neutral: "bg-[#262830] text-[#9CA3AF]",
+        income: "bg-[#22C55E]/15 text-[#22C55E]",
+        expense: "bg-[#EF4444]/15 text-[#EF4444]",
+        warning: "bg-[#F59E0B]/15 text-[#F59E0B]",
+        primary: "bg-[#7B78FF]/15 text-[#7B78FF]",
       },
     },
     defaultVariants: {

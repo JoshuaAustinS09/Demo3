@@ -7,7 +7,7 @@ export function Skeleton({
 }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("animate-pulse rounded-md bg-[#F1F5F9]", className)}
+      className={cn("animate-pulse rounded-lg bg-[#262830]", className)}
       {...props}
     />
   );

@@ -114,7 +114,7 @@ export function Settings() {
               <div>
                 <label
                   htmlFor="ws-name"
-                  className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                  className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
                 >
                   Nama Bisnis
                 </label>
@@ -124,14 +124,14 @@ export function Settings() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Contoh: Kedai Kopi Nusantara"
-                  className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#7B78FF] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="ws-profile"
-                  className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                  className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
                 >
                   Profil / Bidang Usaha
                 </label>
@@ -141,7 +141,7 @@ export function Settings() {
                   value={businessProfile}
                   onChange={(e) => setBusinessProfile(e.target.value)}
                   placeholder="Contoh: UMKM Kafe & Kuliner"
-                  className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#7B78FF] focus:outline-none"
                 />
               </div>
 
@@ -149,7 +149,7 @@ export function Settings() {
                 <div>
                   <label
                     htmlFor="ws-currency"
-                    className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                    className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
                   >
                     Mata Uang
                   </label>
@@ -157,7 +157,7 @@ export function Settings() {
                     id="ws-currency"
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 text-sm text-[#F8FAFC] focus:border-[#7B78FF] focus:outline-none"
                   >
                     {CURRENCY_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -170,7 +170,7 @@ export function Settings() {
                 <div>
                   <label
                     htmlFor="ws-period"
-                    className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                    className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
                   >
                     Periode Default Dashboard
                   </label>
@@ -180,7 +180,7 @@ export function Settings() {
                     onChange={(e) =>
                       setDefaultPeriod(e.target.value as ReportPeriod)
                     }
-                    className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                    className="h-10 w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 text-sm text-[#F8FAFC] focus:border-[#7B78FF] focus:outline-none"
                   >
                     {REPORT_PERIOD_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -208,28 +208,28 @@ export function Settings() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
-              <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
-                <span className="text-[#64748B]">Workspace ID</span>
-                <span className="truncate font-mono text-xs text-[#334155]">
+              <div className="flex items-center justify-between gap-2 border-b border-[#2E3038] pb-2">
+                <span className="text-[#9CA3AF]">Workspace ID</span>
+                <span className="truncate font-mono text-xs text-[#F8FAFC]">
                   {workspace?.id ?? "-"}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
-                <span className="text-[#64748B]">User ID (Anonim)</span>
-                <span className="truncate font-mono text-xs text-[#334155]">
+              <div className="flex items-center justify-between gap-2 border-b border-[#2E3038] pb-2">
+                <span className="text-[#9CA3AF]">User ID (Anonim)</span>
+                <span className="truncate font-mono text-xs text-[#F8FAFC]">
                   {userId ?? "-"}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
-                <span className="text-[#64748B]">Dibuat Pada</span>
-                <span className="font-medium text-[#172B4D]">
+              <div className="flex items-center justify-between gap-2 border-b border-[#2E3038] pb-2">
+                <span className="text-[#9CA3AF]">Dibuat Pada</span>
+                <span className="font-medium text-[#F8FAFC]">
                   {workspace?.created_at
                     ? formatDate(workspace.created_at.slice(0, 10))
                     : "-"}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[#64748B]">Zona Waktu &amp; Locale</span>
+                <span className="text-[#9CA3AF]">Zona Waktu &amp; Locale</span>
                 <Badge variant="primary">Asia/Jakarta (id-ID)</Badge>
               </div>
             </CardContent>

@@ -23,7 +23,7 @@ export function RecentTransactions({
 }: RecentTransactionsProps) {
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-[#E2E8F0] pb-4">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-[#2E3038] pb-4">
         <div>
           <CardTitle>Transaksi Terbaru</CardTitle>
           <CardDescription>
@@ -39,24 +39,24 @@ export function RecentTransactions({
       </CardHeader>
       <CardContent className="pt-4">
         {items.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#64748B]">
+          <p className="py-6 text-center text-sm text-[#9CA3AF]">
             Belum ada transaksi pada periode ini.
           </p>
         ) : (
-          <ul className="divide-y divide-[#E2E8F0]">
+          <ul className="divide-y divide-[#2E3038]">
             {items.map((tx) => (
               <li
                 key={tx.id}
                 className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium text-[#172B4D]">
+                  <p className="truncate text-sm font-medium text-[#F8FAFC]">
                     {tx.description}
                   </p>
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#6B7280]">
                     <span>{formatDate(tx.date)}</span>
                     {tx.category ? (
-                      <span className="inline-flex items-center gap-1.5 text-[#334155]">
+                      <span className="inline-flex items-center gap-1.5 text-[#9CA3AF]">
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: tx.category.color }}
@@ -74,8 +74,8 @@ export function RecentTransactions({
                   <span
                     className={`font-display text-sm font-semibold tabular-nums ${
                       tx.type === "Income"
-                        ? "text-[#16A34A]"
-                        : "text-[#DC2626]"
+                        ? "text-[#22C55E]"
+                        : "text-[#EF4444]"
                     }`}
                   >
                     {tx.type === "Income" ? "+" : "-"}

@@ -73,14 +73,14 @@ export function CategoryDeleteDialog({
 
         {isInUse ? (
           blockedNoAlternative ? (
-            <div className="rounded-md border border-[#FDE68A] bg-[#FEF3C7] p-3 text-xs text-[#92400E]">
+            <div className="rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/15 p-3 text-xs text-[#F59E0B]">
               Tidak ada kategori {category.type} lain yang tersedia sebagai pengganti. Buat kategori {category.type} baru terlebih dahulu sebelum menghapus kategori ini.
             </div>
           ) : (
             <div>
               <label
                 htmlFor="replacement-category"
-                className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
               >
                 Pindahkan {category.transaction_count} transaksi ke:
               </label>
@@ -88,7 +88,7 @@ export function CategoryDeleteDialog({
                 id="replacement-category"
                 value={replacementId}
                 onChange={(e) => setReplacementId(e.target.value)}
-                className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                className="h-10 w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 text-sm text-[#F8FAFC] focus:border-[#7B78FF] focus:outline-none"
               >
                 {sameTypeAlternatives.map((alt) => (
                   <option key={alt.id} value={alt.id}>

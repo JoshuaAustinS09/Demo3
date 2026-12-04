@@ -120,7 +120,7 @@ export function Transactions() {
               variant="secondary"
               onClick={() => openCreate("Income")}
             >
-              <Plus className="h-4 w-4 text-[#16A34A]" />
+              <Plus className="h-4 w-4 text-[#22C55E]" />
               Pemasukan
             </Button>
             <Button type="button" onClick={() => openCreate("Expense")}>

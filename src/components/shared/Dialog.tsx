@@ -14,7 +14,7 @@ export function DialogOverlay({
   return (
     <DialogPrimitive.Overlay
       className={cn(
-        "fixed inset-0 z-50 bg-[#172B4D]/40 backdrop-blur-[1px]",
+        "fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px]",
         className,
       )}
       {...props}
@@ -32,7 +32,7 @@ export function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-lg focus:outline-none",
+          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-[#2E3038] bg-[#1E1F24] p-6 text-[#F8FAFC] shadow-2xl focus:outline-none",
           className,
         )}
         {...props}
@@ -40,7 +40,7 @@ export function DialogContent({
         {children}
         <DialogPrimitive.Close
           aria-label="Tutup dialog"
-          className="absolute right-4 top-4 rounded-md p-1 text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#172B4D]"
+          className="absolute right-4 top-4 rounded-md p-1 text-[#9CA3AF] transition-colors hover:bg-[#262830] hover:text-[#F8FAFC]"
         >
           <X className="h-4 w-4" />
         </DialogPrimitive.Close>
@@ -64,7 +64,7 @@ export function DialogTitle({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
-      className={cn("font-display text-lg font-semibold text-[#172B4D]", className)}
+      className={cn("font-display text-lg font-semibold text-[#F8FAFC]", className)}
       {...props}
     />
   );
@@ -76,7 +76,7 @@ export function DialogDescription({
 }: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>) {
   return (
     <DialogPrimitive.Description
-      className={cn("text-sm text-[#64748B]", className)}
+      className={cn("text-sm text-[#9CA3AF]", className)}
       {...props}
     />
   );

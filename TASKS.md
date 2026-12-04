@@ -69,3 +69,13 @@ Dokumen ini berisi daftar tugas pengembangan **Finora – Sistem Manajemen Keuan
 - [x] Optimasi build produksi dan deployment aplikasi ke static hosting.
 - [ ] Integrasi demo Finora ke portofolio Siteworthy.
 - [x] Verifikasi akhir terhadap seluruh **Kriteria Keberhasilan Proyek** di [`PROJECT_BRIEF.md`](./PROJECT_BRIEF.md).
+
+---
+
+## Phase 7: Dark Theme & UI Redesign
+- [x] Memperbarui design tokens, tipografi (`Plus Jakarta Sans` & `Inter`), dan variabel warna Dark Theme pada `src/index.css` dan `index.html` sesuai [`DESIGN.md`](./DESIGN.md) (`#121316`, `#18191D`, `#1E1F24`, `#262830`, `#2E3038`, `#7B78FF`, `#F48C64`, `#F5C451`).
+- [x] Memperbarui layout utama (`AppLayout.tsx`, `Sidebar.tsx`, dan mobile drawer) dengan tampilan Dark Theme yang rapi dan responsif di HP, tablet, serta desktop.
+- [x] Memperbarui seluruh komponen shared (`Button`, `Card`, `Badge`, `Dialog`, `ConfirmationDialog`, `Skeleton`, `EmptyState`, `ErrorState`) agar memiliki kontras dan keterbacaan optimal di Dark Mode.
+- [x] Memperbarui kartu KPI Dashboard (`SummaryCards.tsx`) serta seluruh grafik Recharts (`IncomeExpenseChart`, `ExpenseDistributionChart`, `MonthlyTrendChart`, dan grafik di `Reports`) menggunakan aksen `#7B78FF`, `#F48C64`, `#F5C451`, grid gelap, dan tooltip Dark Mode.
+- [x] Memperbarui seluruh halaman operasional (`Transactions`, `Categories`, `Settings`, termasuk input form, filter, modal, dan tabel/kartu mobile) ke Dark Theme tanpa *horizontal overflow* di HP.
+- [x] Pemeriksaan bug Phase 7, `npm run typecheck`, `npm run build`, deploy langsung ke **Vercel**, dan verifikasi tampilan di desktop serta HP.

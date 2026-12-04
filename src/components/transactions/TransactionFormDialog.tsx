@@ -31,6 +31,9 @@ interface TransactionFormDialogProps {
   onSubmit: (payload: UpsertTransactionPayload) => Promise<void>;
 }
 
+const INPUT_CLASS =
+  "h-10 w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#7B78FF] focus:outline-none";
+
 export function TransactionFormDialog({
   open,
   onOpenChange,
@@ -130,17 +133,17 @@ export function TransactionFormDialog({
 
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-[#172B4D]">
+            <span className="mb-1.5 block text-sm font-medium text-[#F8FAFC]">
               Tipe Transaksi
             </span>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => handleTypeChange("Income")}
-                className={`h-10 rounded-md border text-sm font-semibold transition-colors ${
+                className={`h-10 rounded-lg border text-sm font-semibold transition-colors ${
                   type === "Income"
-                    ? "border-[#16A34A] bg-[#DCFCE7] text-[#16A34A]"
-                    : "border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F1F5F9]"
+                    ? "border-[#22C55E] bg-[#22C55E]/15 text-[#22C55E]"
+                    : "border-[#2E3038] bg-[#262830] text-[#9CA3AF] hover:bg-[#2E3038]"
                 }`}
               >
                 Income
@@ -148,10 +151,10 @@ export function TransactionFormDialog({
               <button
                 type="button"
                 onClick={() => handleTypeChange("Expense")}
-                className={`h-10 rounded-md border text-sm font-semibold transition-colors ${
+                className={`h-10 rounded-lg border text-sm font-semibold transition-colors ${
                   type === "Expense"
-                    ? "border-[#DC2626] bg-[#FEE2E2] text-[#DC2626]"
-                    : "border-[#E2E8F0] bg-white text-[#64748B] hover:bg-[#F1F5F9]"
+                    ? "border-[#EF4444] bg-[#EF4444]/15 text-[#EF4444]"
+                    : "border-[#2E3038] bg-[#262830] text-[#9CA3AF] hover:bg-[#2E3038]"
                 }`}
               >
                 Expense
@@ -162,7 +165,7 @@ export function TransactionFormDialog({
           <div>
             <label
               htmlFor="tx-description"
-              className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+              className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
             >
               Deskripsi
             </label>
@@ -175,10 +178,10 @@ export function TransactionFormDialog({
                 setErrors((prev) => ({ ...prev, description: "" }));
               }}
               placeholder="Contoh: Penjualan Kopi Susu, Beli Bahan Baku"
-              className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+              className={INPUT_CLASS}
             />
             {errors.description ? (
-              <p className="mt-1 text-xs text-[#DC2626]">{errors.description}</p>
+              <p className="mt-1 text-xs text-[#EF4444]">{errors.description}</p>
             ) : null}
           </div>
 
@@ -186,7 +189,7 @@ export function TransactionFormDialog({
             <div>
               <label
                 htmlFor="tx-amount"
-                className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
               >
                 Nominal
               </label>
@@ -202,17 +205,17 @@ export function TransactionFormDialog({
                   setErrors((prev) => ({ ...prev, amount: "" }));
                 }}
                 placeholder="150000"
-                className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm tabular-nums text-[#172B4D] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+                className={`${INPUT_CLASS} tabular-nums`}
               />
               {errors.amount ? (
-                <p className="mt-1 text-xs text-[#DC2626]">{errors.amount}</p>
+                <p className="mt-1 text-xs text-[#EF4444]">{errors.amount}</p>
               ) : null}
             </div>
 
             <div>
               <label
                 htmlFor="tx-date"
-                className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
               >
                 Tanggal
               </label>
@@ -224,10 +227,10 @@ export function TransactionFormDialog({
                   setDate(e.target.value);
                   setErrors((prev) => ({ ...prev, date: "" }));
                 }}
-                className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                className={INPUT_CLASS}
               />
               {errors.date ? (
-                <p className="mt-1 text-xs text-[#DC2626]">{errors.date}</p>
+                <p className="mt-1 text-xs text-[#EF4444]">{errors.date}</p>
               ) : null}
             </div>
           </div>
@@ -235,12 +238,12 @@ export function TransactionFormDialog({
           <div>
             <label
               htmlFor="tx-category"
-              className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+              className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
             >
               Kategori
             </label>
             {filteredCategories.length === 0 ? (
-              <div className="rounded-md border border-[#FDE68A] bg-[#FEF3C7] p-3 text-xs text-[#92400E]">
+              <div className="rounded-lg border border-[#F59E0B]/30 bg-[#F59E0B]/15 p-3 text-xs text-[#F59E0B]">
                 Belum ada kategori {type}.{" "}
                 <Link
                   to="/categories"
@@ -259,7 +262,7 @@ export function TransactionFormDialog({
                   setCategoryId(e.target.value);
                   setErrors((prev) => ({ ...prev, category_id: "" }));
                 }}
-                className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                className={INPUT_CLASS}
               >
                 <option value="">Pilih kategori...</option>
                 {filteredCategories.map((cat) => (
@@ -270,16 +273,16 @@ export function TransactionFormDialog({
               </select>
             )}
             {errors.category_id ? (
-              <p className="mt-1 text-xs text-[#DC2626]">{errors.category_id}</p>
+              <p className="mt-1 text-xs text-[#EF4444]">{errors.category_id}</p>
             ) : null}
           </div>
 
           <div>
             <label
               htmlFor="tx-notes"
-              className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+              className="mb-1.5 block text-sm font-medium text-[#F8FAFC]"
             >
-              Catatan <span className="text-xs text-[#94A3B8]">(Opsional)</span>
+              Catatan <span className="text-xs text-[#6B7280]">(Opsional)</span>
             </label>
             <textarea
               id="tx-notes"
@@ -287,7 +290,7 @@ export function TransactionFormDialog({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Catatan tambahan..."
-              className="w-full rounded-md border border-[#E2E8F0] bg-white px-3 py-2 text-sm text-[#172B4D] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+              className="w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#7B78FF] focus:outline-none"
             />
           </div>
 

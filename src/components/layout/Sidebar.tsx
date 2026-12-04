@@ -47,16 +47,25 @@ export function Sidebar({
             title={isCompact ? item.label : undefined}
             className={({ isActive }) =>
               cn(
-                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                 isActive
-                  ? "bg-[#EFF6FF] text-[#2563EB]"
-                  : "text-[#334155] hover:bg-[#F1F5F9] hover:text-[#172B4D]",
+                  ? "bg-[#262830] text-[#F8FAFC]"
+                  : "text-[#9CA3AF] hover:bg-[#262830]/60 hover:text-[#F8FAFC]",
                 isCompact && "justify-center px-2",
               )
             }
           >
-            <Icon className="h-4 w-4 shrink-0" />
-            {!isCompact ? <span>{item.label}</span> : null}
+            {({ isActive }) => (
+              <>
+                <Icon
+                  className={cn(
+                    "h-4 w-4 shrink-0",
+                    isActive ? "text-[#7B78FF]" : "text-[#6B7280]",
+                  )}
+                />
+                {!isCompact ? <span>{item.label}</span> : null}
+              </>
+            )}
           </NavLink>
         );
       })}
@@ -68,7 +77,7 @@ export function Sidebar({
       {/* Mobile Backdrop */}
       {mobileOpen ? (
         <div
-          className="fixed inset-0 z-40 bg-[#172B4D]/40 md:hidden"
+          className="fixed inset-0 z-40 bg-black/65 md:hidden"
           onClick={onCloseMobile}
           aria-hidden="true"
         />
@@ -77,16 +86,16 @@ export function Sidebar({
       {/* Mobile Navigation Drawer */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col border-r border-[#E2E8F0] bg-white transition-transform duration-200 md:hidden",
+          "fixed inset-y-0 left-0 z-50 flex w-[240px] flex-col border-r border-[#2E3038] bg-[#18191D] transition-transform duration-200 md:hidden",
           mobileOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="flex h-14 items-center justify-between border-b border-[#E2E8F0] px-4">
+        <div className="flex h-14 items-center justify-between border-b border-[#2E3038] px-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#2563EB] text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7B78FF] text-white">
               <Wallet className="h-4 w-4" />
             </div>
-            <span className="font-display text-base font-bold tracking-tight text-[#172B4D]">
+            <span className="font-display text-base font-bold tracking-tight text-[#F8FAFC]">
               Finora
             </span>
           </div>
@@ -94,36 +103,36 @@ export function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="Tutup menu navigasi"
-            className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#172B4D]"
+            className="rounded-md p-1.5 text-[#9CA3AF] hover:bg-[#262830] hover:text-[#F8FAFC]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
         {renderNavLinks(false)}
-        <div className="border-t border-[#E2E8F0] px-4 py-3 text-xs text-[#64748B]">
-          Demo Workspace
+        <div className="border-t border-[#2E3038] px-4 py-3 text-xs text-[#6B7280]">
+          Finora Demo Workspace
         </div>
       </aside>
 
       {/* Tablet & Desktop Sidebar */}
       <aside
         className={cn(
-          "hidden shrink-0 flex-col border-r border-[#E2E8F0] bg-white transition-all duration-200 md:flex",
+          "hidden shrink-0 flex-col border-r border-[#2E3038] bg-[#18191D] transition-all duration-200 md:flex",
           collapsed ? "w-[68px]" : "w-[240px]",
         )}
       >
         <div
           className={cn(
-            "flex h-14 items-center border-b border-[#E2E8F0] px-4",
+            "flex h-14 items-center border-b border-[#2E3038] px-4",
             collapsed ? "justify-center px-2" : "justify-between",
           )}
         >
           <div className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#2563EB] text-white">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7B78FF] text-white">
               <Wallet className="h-4 w-4" />
             </div>
             {!collapsed ? (
-              <span className="font-display text-base font-bold tracking-tight text-[#172B4D]">
+              <span className="font-display text-base font-bold tracking-tight text-[#F8FAFC]">
                 Finora
               </span>
             ) : null}
@@ -133,7 +142,7 @@ export function Sidebar({
               type="button"
               onClick={onToggleCollapse}
               aria-label="Ciutkan sidebar"
-              className="hidden rounded-md p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#172B4D] md:inline-flex lg:hidden"
+              className="hidden rounded-md p-1.5 text-[#9CA3AF] hover:bg-[#262830] hover:text-[#F8FAFC] md:inline-flex lg:hidden"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -141,12 +150,12 @@ export function Sidebar({
         </div>
 
         {collapsed ? (
-          <div className="flex justify-center border-b border-[#E2E8F0] py-2 lg:hidden">
+          <div className="flex justify-center border-b border-[#2E3038] py-2 lg:hidden">
             <button
               type="button"
               onClick={onToggleCollapse}
               aria-label="Buka sidebar"
-              className="rounded-md p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#172B4D]"
+              className="rounded-md p-1.5 text-[#9CA3AF] hover:bg-[#262830] hover:text-[#F8FAFC]"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
@@ -157,8 +166,8 @@ export function Sidebar({
 
         <div
           className={cn(
-            "border-t border-[#E2E8F0] px-4 py-3 text-xs text-[#64748B]",
-            collapsed && "text-center px-2",
+            "border-t border-[#2E3038] px-4 py-3 text-xs text-[#6B7280]",
+            collapsed && "px-2 text-center",
           )}
         >
           {collapsed ? "Demo" : "Finora Demo Workspace"}

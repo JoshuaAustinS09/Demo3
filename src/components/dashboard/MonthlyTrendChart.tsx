@@ -34,7 +34,7 @@ export function MonthlyTrendChart({ items, currency }: MonthlyTrendChartProps) {
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
-          <div className="flex h-64 items-center justify-center text-sm text-[#64748B]">
+          <div className="flex h-64 items-center justify-center text-sm text-[#9CA3AF]">
             Belum ada data tren bulanan pada periode ini.
           </div>
         ) : (
@@ -44,15 +44,15 @@ export function MonthlyTrendChart({ items, currency }: MonthlyTrendChartProps) {
                 data={items}
                 margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2E3038" />
                 <XAxis
                   dataKey="monthLabel"
-                  tick={{ fill: "#64748B", fontSize: 12 }}
-                  axisLine={{ stroke: "#E2E8F0" }}
+                  tick={{ fill: "#9CA3AF", fontSize: 12 }}
+                  axisLine={{ stroke: "#2E3038" }}
                 />
                 <YAxis
-                  tick={{ fill: "#64748B", fontSize: 11 }}
-                  axisLine={{ stroke: "#E2E8F0" }}
+                  tick={{ fill: "#6B7280", fontSize: 11 }}
+                  axisLine={{ stroke: "#2E3038" }}
                   width={72}
                   tickFormatter={(v: number) =>
                     new Intl.NumberFormat("id-ID", {
@@ -67,35 +67,37 @@ export function MonthlyTrendChart({ items, currency }: MonthlyTrendChartProps) {
                     String(name),
                   ]}
                   contentStyle={{
-                    borderRadius: "8px",
-                    borderColor: "#E2E8F0",
+                    backgroundColor: "#1E1F24",
+                    borderRadius: "10px",
+                    borderColor: "#2E3038",
+                    color: "#F8FAFC",
                     fontSize: "12px",
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: "12px" }} />
+                <Legend wrapperStyle={{ fontSize: "12px", color: "#9CA3AF" }} />
                 <Line
                   type="monotone"
                   dataKey="income"
                   name="Pemasukan"
-                  stroke="#16A34A"
-                  strokeWidth={2}
-                  dot={{ r: 3 }}
+                  stroke="#7B78FF"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: "#7B78FF" }}
                 />
                 <Line
                   type="monotone"
                   dataKey="expense"
                   name="Pengeluaran"
-                  stroke="#DC2626"
-                  strokeWidth={2}
-                  dot={{ r: 3 }}
+                  stroke="#F48C64"
+                  strokeWidth={2.5}
+                  dot={{ r: 3, fill: "#F48C64" }}
                 />
                 <Line
                   type="monotone"
                   dataKey="netIncome"
                   name="Net Income"
-                  stroke="#2563EB"
+                  stroke="#F5C451"
                   strokeWidth={2}
-                  dot={{ r: 3 }}
+                  dot={{ r: 3, fill: "#F5C451" }}
                 />
               </LineChart>
             </ResponsiveContainer>

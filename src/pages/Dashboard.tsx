@@ -40,7 +40,7 @@ export function Dashboard() {
               aria-label="Pilih periode laporan"
               value={period}
               onChange={(e) => setPeriod(e.target.value as ReportPeriod)}
-              className="h-9 rounded-md border border-[#E2E8F0] bg-white px-3 text-sm font-medium text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+              className="h-9 rounded-lg border border-[#2E3038] bg-[#1E1F24] px-3 text-sm font-medium text-[#F8FAFC] focus:border-[#7B78FF] focus:outline-none"
             >
               {REPORT_PERIOD_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>

@@ -13,6 +13,9 @@ interface TransactionFiltersProps {
   onReset: () => void;
 }
 
+const INPUT_CLASS =
+  "h-10 w-full rounded-lg border border-[#2E3038] bg-[#262830] px-3 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] focus:border-[#7B78FF] focus:outline-none";
+
 export function TransactionFilters({
   filters,
   categories,
@@ -32,17 +35,17 @@ export function TransactionFilters({
       : categories.filter((c) => c.type === filters.type);
 
   return (
-    <div className="mb-4 rounded-lg border border-[#E2E8F0] bg-white p-4">
+    <div className="mb-4 rounded-xl border border-[#2E3038] bg-[#1E1F24] p-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="relative sm:col-span-2 lg:col-span-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
           <input
             type="text"
             aria-label="Cari deskripsi transaksi"
             value={filters.search}
             onChange={(e) => onChange({ search: e.target.value })}
             placeholder="Cari deskripsi..."
-            className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white pl-9 pr-3 text-sm text-[#172B4D] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none"
+            className={`${INPUT_CLASS} pl-9`}
           />
         </div>
 
@@ -55,7 +58,7 @@ export function TransactionFilters({
               categoryId: "",
             })
           }
-          className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+          className={INPUT_CLASS}
         >
           <option value="All">Semua Tipe</option>
           <option value="Income">Income (Pemasukan)</option>
@@ -66,7 +69,7 @@ export function TransactionFilters({
           aria-label="Filter kategori"
           value={filters.categoryId}
           onChange={(e) => onChange({ categoryId: e.target.value })}
-          className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+          className={INPUT_CLASS}
         >
           <option value="">Semua Kategori</option>
           {visibleCategories.map((cat) => (
@@ -81,7 +84,7 @@ export function TransactionFilters({
           aria-label="Dari tanggal"
           value={filters.dateFrom}
           onChange={(e) => onChange({ dateFrom: e.target.value })}
-          className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+          className={INPUT_CLASS}
         />
 
         <input
@@ -89,12 +92,12 @@ export function TransactionFilters({
           aria-label="Sampai tanggal"
           value={filters.dateTo}
           onChange={(e) => onChange({ dateTo: e.target.value })}
-          className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+          className={INPUT_CLASS}
         />
       </div>
 
       {hasActiveFilters ? (
-        <div className="mt-3 flex justify-end border-t border-[#E2E8F0] pt-3">
+        <div className="mt-3 flex justify-end border-t border-[#2E3038] pt-3">
           <Button type="button" variant="ghost" size="sm" onClick={onReset}>
             <RotateCcw className="h-3.5 w-3.5" />
             Hapus Semua Filter

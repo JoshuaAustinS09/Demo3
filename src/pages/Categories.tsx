@@ -88,7 +88,7 @@ export function Categories() {
     items: CategoryWithCount[],
   ) => (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-[#E2E8F0] pb-4">
+      <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 border-b border-[#2E3038] pb-4">
         <div className="flex items-center gap-2">
           <CardTitle>{title}</CardTitle>
           <Badge variant={type === "Income" ? "income" : "expense"}>
@@ -107,11 +107,11 @@ export function Categories() {
       </CardHeader>
       <CardContent className="pt-4">
         {items.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#64748B]">
+          <p className="py-6 text-center text-sm text-[#9CA3AF]">
             Belum ada kategori {type}.
           </p>
         ) : (
-          <ul className="divide-y divide-[#E2E8F0]">
+          <ul className="divide-y divide-[#2E3038]">
             {items.map((cat) => (
               <li
                 key={cat.id}
@@ -124,10 +124,10 @@ export function Categories() {
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-[#172B4D]">
+                    <p className="truncate text-sm font-medium text-[#F8FAFC]">
                       {cat.name}
                     </p>
-                    <p className="text-xs tabular-nums text-[#64748B]">
+                    <p className="text-xs tabular-nums text-[#6B7280]">
                       {cat.transaction_count} transaksi
                     </p>
                   </div>
@@ -147,7 +147,7 @@ export function Categories() {
                     size="icon"
                     variant="ghost"
                     aria-label={`Hapus ${cat.name}`}
-                    className="text-[#DC2626] hover:bg-[#FEE2E2] hover:text-[#DC2626]"
+                    className="text-[#EF4444] hover:bg-[#EF4444]/15 hover:text-[#EF4444]"
                     onClick={() => setDeletingCategory(cat)}
                   >
                     <Trash2 className="h-4 w-4" />

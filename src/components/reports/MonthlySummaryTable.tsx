@@ -27,7 +27,7 @@ export function MonthlySummaryTable({
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#64748B]">
+          <p className="py-6 text-center text-sm text-[#9CA3AF]">
             Belum ada data bulanan pada filter yang dipilih.
           </p>
         ) : (
@@ -37,33 +37,33 @@ export function MonthlySummaryTable({
               {items.map((row) => (
                 <div
                   key={row.monthKey}
-                  className="rounded-md border border-[#E2E8F0] p-3 text-sm"
+                  className="rounded-lg border border-[#2E3038] bg-[#262830]/50 p-3 text-sm"
                 >
-                  <p className="font-display font-semibold text-[#172B4D]">
+                  <p className="font-display font-semibold text-[#F8FAFC]">
                     {row.monthLabel}
                   </p>
                   <div className="mt-2 space-y-1 text-xs">
                     <div className="flex justify-between">
-                      <span className="text-[#64748B]">Pemasukan</span>
-                      <span className="font-medium tabular-nums text-[#16A34A]">
+                      <span className="text-[#9CA3AF]">Pemasukan</span>
+                      <span className="font-medium tabular-nums text-[#22C55E]">
                         {formatCurrency(row.income, currency)}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#64748B]">Pengeluaran</span>
-                      <span className="font-medium tabular-nums text-[#DC2626]">
+                      <span className="text-[#9CA3AF]">Pengeluaran</span>
+                      <span className="font-medium tabular-nums text-[#EF4444]">
                         {formatCurrency(row.expense, currency)}
                       </span>
                     </div>
-                    <div className="flex justify-between border-t border-[#E2E8F0] pt-1">
-                      <span className="font-medium text-[#334155]">
+                    <div className="flex justify-between border-t border-[#2E3038] pt-1">
+                      <span className="font-medium text-[#F8FAFC]">
                         Net Income
                       </span>
                       <span
                         className={`font-semibold tabular-nums ${
                           row.netIncome >= 0
-                            ? "text-[#16A34A]"
-                            : "text-[#DC2626]"
+                            ? "text-[#22C55E]"
+                            : "text-[#EF4444]"
                         }`}
                       >
                         {formatCurrency(row.netIncome, currency)}
@@ -78,30 +78,33 @@ export function MonthlySummaryTable({
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] bg-[#F1F5F9] text-xs font-medium uppercase tracking-wider text-[#64748B]">
+                  <tr className="border-b border-[#2E3038] bg-[#262830] text-xs font-medium uppercase tracking-wider text-[#9CA3AF]">
                     <th className="px-4 py-2.5">Bulan</th>
                     <th className="px-4 py-2.5 text-right">Pemasukan</th>
                     <th className="px-4 py-2.5 text-right">Pengeluaran</th>
                     <th className="px-4 py-2.5 text-right">Net Income</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E8F0]">
+                <tbody className="divide-y divide-[#2E3038]">
                   {items.map((row) => (
-                    <tr key={row.monthKey} className="hover:bg-[#F8FAFC]">
-                      <td className="px-4 py-2.5 font-medium text-[#172B4D]">
+                    <tr
+                      key={row.monthKey}
+                      className="hover:bg-[#262830]/60"
+                    >
+                      <td className="px-4 py-2.5 font-medium text-[#F8FAFC]">
                         {row.monthLabel}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-[#16A34A]">
+                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-[#22C55E]">
                         {formatCurrency(row.income, currency)}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-[#DC2626]">
+                      <td className="px-4 py-2.5 text-right font-medium tabular-nums text-[#EF4444]">
                         {formatCurrency(row.expense, currency)}
                       </td>
                       <td
                         className={`px-4 py-2.5 text-right font-semibold tabular-nums ${
                           row.netIncome >= 0
-                            ? "text-[#16A34A]"
-                            : "text-[#DC2626]"
+                            ? "text-[#22C55E]"
+                            : "text-[#EF4444]"
                         }`}
                       >
                         {formatCurrency(row.netIncome, currency)}

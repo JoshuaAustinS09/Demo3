@@ -73,7 +73,7 @@ export function Reports() {
               aria-label="Filter periode laporan"
               value={period}
               onChange={(e) => setPeriod(e.target.value as ReportPeriod)}
-              className="h-9 rounded-md border border-[#E2E8F0] bg-white px-3 text-sm font-medium text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+              className="h-9 rounded-lg border border-[#2E3038] bg-[#1E1F24] px-3 text-sm font-medium text-[#F8FAFC] focus:border-[#7B78FF] focus:outline-none"
             >
               {REPORT_PERIOD_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -88,7 +88,7 @@ export function Reports() {
               onChange={(e) =>
                 setTypeFilter(e.target.value as "All" | TransactionType)
               }
-              className="h-9 rounded-md border border-[#E2E8F0] bg-white px-3 text-sm font-medium text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+              className="h-9 rounded-lg border border-[#2E3038] bg-[#1E1F24] px-3 text-sm font-medium text-[#F8FAFC] focus:border-[#7B78FF] focus:outline-none"
             >
               <option value="All">Semua Tipe</option>
               <option value="Income">Income</option>
@@ -134,7 +134,7 @@ export function Reports() {
               </CardHeader>
               <CardContent>
                 {monthlyTrend.length === 0 ? (
-                  <div className="flex h-64 items-center justify-center text-sm text-[#64748B]">
+                  <div className="flex h-64 items-center justify-center text-sm text-[#9CA3AF]">
                     Belum ada data perbandingan pada filter ini.
                   </div>
                 ) : (
@@ -144,15 +144,15 @@ export function Reports() {
                         data={monthlyTrend}
                         margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#2E3038" />
                         <XAxis
                           dataKey="monthLabel"
-                          tick={{ fill: "#64748B", fontSize: 12 }}
-                          axisLine={{ stroke: "#E2E8F0" }}
+                          tick={{ fill: "#9CA3AF", fontSize: 12 }}
+                          axisLine={{ stroke: "#2E3038" }}
                         />
                         <YAxis
-                          tick={{ fill: "#64748B", fontSize: 11 }}
-                          axisLine={{ stroke: "#E2E8F0" }}
+                          tick={{ fill: "#6B7280", fontSize: 11 }}
+                          axisLine={{ stroke: "#2E3038" }}
                           width={72}
                           tickFormatter={(v: number) =>
                             new Intl.NumberFormat("id-ID", {
@@ -162,28 +162,31 @@ export function Reports() {
                           }
                         />
                         <Tooltip
+                          cursor={{ fill: "rgba(255,255,255,0.04)" }}
                           formatter={(value, name) => [
                             formatCurrency(Number(value ?? 0), currency),
                             String(name),
                           ]}
                           contentStyle={{
-                            borderRadius: "8px",
-                            borderColor: "#E2E8F0",
+                            backgroundColor: "#1E1F24",
+                            borderRadius: "10px",
+                            borderColor: "#2E3038",
+                            color: "#F8FAFC",
                             fontSize: "12px",
                           }}
                         />
-                        <Legend wrapperStyle={{ fontSize: "12px" }} />
+                        <Legend wrapperStyle={{ fontSize: "12px", color: "#9CA3AF" }} />
                         <Bar
                           dataKey="income"
                           name="Pemasukan"
-                          fill="#16A34A"
-                          radius={[4, 4, 0, 0]}
+                          fill="#7B78FF"
+                          radius={[6, 6, 0, 0]}
                         />
                         <Bar
                           dataKey="expense"
                           name="Pengeluaran"
-                          fill="#DC2626"
-                          radius={[4, 4, 0, 0]}
+                          fill="#F48C64"
+                          radius={[6, 6, 0, 0]}
                         />
                       </BarChart>
                     </ResponsiveContainer>

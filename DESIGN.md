@@ -23,35 +23,42 @@ Dokumen ini mendefinisikan sistem desain, palet warna, tipografi, tata letak, da
   - **Jangan** tambahkan elemen dekoratif yang tidak memiliki fungsi.
   - **Jangan** membuat kartu bertingkat (*nested cards*) atau sudut membulat (*border-radius*) yang berlebihan.
   - Hindari tampilan dashboard generik hasil AI.
-- **Default Theme:** Light Mode.
+- **Default Theme:** Dark Mode (dengan opsi tema sesuai palet di bawah).
 
 ---
 
-## 2. Palet Warna
+## 2. Palet Warna (Dark Theme)
 
-### Warna Utama
+### Latar Belakang & Permukaan (*Surfaces*)
 | Nama | Hex | Penggunaan |
 |---|---|---|
-| **Deep Navy** | `#172B4D` | Teks utama dan judul |
-| **Blue** | `#2563EB` | Tombol utama (*primary CTA*) dan status navigasi aktif |
-| **Off White** | `#F8FAFC` | Latar belakang utama halaman |
-| **White** | `#FFFFFF` | Permukaan kartu (*cards*), panel, dan modal |
+| **Obsidian Canvas** | `#121316` | Latar belakang utama area konten |
+| **Charcoal Sidebar** | `#18191D` | Latar belakang sidebar & mobile top bar |
+| **Dark Surface** | `#1E1F24` | Permukaan kartu (*cards*), panel, tabel, dan modal |
+| **Elevated Surface** | `#262830` | Status navigasi aktif, hover row, header tabel, dan input kontainer |
+| **Subtle Border** | `#2E3038` | Garis pembatas (*borders* & *dividers*) |
+| **Highlight Card** | `#FFFFFF` | Kartu KPI utama yang disorot (*high-contrast accent card*, opsional) |
 
-### Warna Semantik
+### Warna Teks
 | Nama | Hex | Penggunaan |
 |---|---|---|
-| **Green** | `#16A34A` | Pemasukan (*Income*) dan nilai/tren positif |
-| **Red** | `#DC2626` | Pengeluaran (*Expense*), nilai negatif, dan aksi destruktif |
-| **Amber** | `#D97706` | Peringatan (*warning*) dan perhatian |
+| **Crisp White** | `#F8FAFC` | Teks utama, judul halaman, dan angka KPI |
+| **Cool Gray** | `#9CA3AF` | Teks sekunder (subjudul, label, metadata) |
+| **Slate Muted** | `#6B7280` | Teks redup, placeholder, dan label sumbu grafik |
 
-### Warna Netral
-| Hex | Penggunaan |
-|---|---|
-| `#F1F5F9` | Latar belakang sekunder (hover, header tabel, area kontainer ringan) |
-| `#E2E8F0` | Garis pembatas (*borders* & *dividers*) |
-| `#94A3B8` | Teks redup / placeholder |
-| `#64748B` | Teks sekunder (label, metadata) |
-| `#334155` | Teks sekunder yang lebih tegas |
+### Warna Aksen & Grafik (*Brand & Data Viz*)
+| Nama | Hex | Penggunaan |
+|---|---|---|
+| **Soft Indigo-Violet** | `#7B78FF` | Aksen utama, tombol CTA, logo, dan seri utama grafik |
+| **Warm Coral** | `#F48C64` | Aksen sekunder, seri pembanding grafik, dan indikator aktif |
+| **Warm Gold** | `#F5C451` | Seri ketiga pada grafik distribusi & highlight tambahan |
+
+### Warna Semantik (*Status & Trend*)
+| Nama | Hex | Latar Badge | Penggunaan |
+|---|---|---|---|
+| **Mint Green** | `#22C55E` | `rgba(34, 197, 94, 0.15)` | Pemasukan (*Income*) dan tren positif |
+| **Coral Red** | `#EF4444` | `rgba(239, 68, 68, 0.15)` | Pengeluaran (*Expense*), tren negatif, dan aksi destruktif |
+| **Amber** | `#F59E0B` | `rgba(245, 158, 11, 0.15)` | Peringatan (*warning*) dan perhatian |
 
 ---
 
@@ -59,8 +66,8 @@ Dokumen ini mendefinisikan sistem desain, palet warna, tipografi, tata letak, da
 
 Gunakan dua keluarga font utama:
 
-### 1. `Manrope`
-Digunakan untuk elemen penekanan dan angka utama:
+### 1. `Plus Jakarta Sans`
+Digunakan untuk elemen penekanan, judul, dan angka utama agar selaras dengan nuansa SaaS modern pada desain Dark Theme:
 - Judul halaman (*Page titles*)
 - Judul bagian (*Section headings*)
 - Angka KPI (*KPI metrics*)
@@ -123,7 +130,7 @@ Seluruh halaman dan fitur **wajib** dirancang agar tetap bagus, rapi, dan nyaman
 
 Gunakan komponen berbasis **shadcn/ui** dan **Tailwind CSS** yang konsisten dan dapat digunakan kembali:
 
-- **Buttons:** Primary (`#2563EB`), Secondary/Outline, Ghost, dan Destructive (`#DC2626`).
+- **Buttons:** Primary (`#7B78FF`), Secondary/Outline (`#262830` / border `#2E3038`), Ghost, dan Destructive (`#EF4444`).
 - **Form Controls:** Input fields, Select dropdowns, Date pickers (dengan pesan validasi yang jelas).
 - **Dialogs:** Modal dialogs (untuk tambah/edit transaksi & kategori) dan Confirmation dialogs (wajib sebelum menghapus transaksi, menghapus/mengganti kategori, dan Reset Demo Data).
 - **Data Display:** Tables, Cards, Badges (untuk tipe Income/Expense dan warna kategori).

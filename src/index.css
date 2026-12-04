@@ -2,28 +2,33 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy: #172B4D;
-  --color-primary: #2563EB;
-  --color-surface: #FFFFFF;
-  --color-background: #F8FAFC;
-  --color-muted: #F1F5F9;
-  --color-border: #E2E8F0;
-  --color-text-muted: #94A3B8;
-  --color-text-secondary: #64748B;
-  --color-text-strong: #334155;
+  --color-canvas: #121316;
+  --color-sidebar: #18191D;
+  --color-surface: #1E1F24;
+  --color-elevated: #262830;
+  --color-border: #2E3038;
 
-  --color-income: #16A34A;
-  --color-expense: #DC2626;
-  --color-warning: #D97706;
+  --color-primary: #7B78FF;
+  --color-coral: #F48C64;
+  --color-gold: #F5C451;
+
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #9CA3AF;
+  --color-text-muted: #6B7280;
+
+  --color-income: #22C55E;
+  --color-expense: #EF4444;
+  --color-warning: #F59E0B;
 }
 
 @layer base {
   html {
+    color-scheme: dark;
     font-family: var(--font-sans);
-    color: var(--color-navy);
-    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    background-color: var(--color-canvas);
   }
 
   h1, h2, h3, .font-display {

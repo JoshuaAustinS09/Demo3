@@ -28,8 +28,8 @@ export function IncomeExpenseChart({
   currency,
 }: IncomeExpenseChartProps) {
   const data = [
-    { name: "Pemasukan", value: summary.totalIncome, color: "#16A34A" },
-    { name: "Pengeluaran", value: summary.totalExpenses, color: "#DC2626" },
+    { name: "Pemasukan", value: summary.totalIncome, color: "#7B78FF" },
+    { name: "Pengeluaran", value: summary.totalExpenses, color: "#F48C64" },
   ];
 
   const hasData = summary.totalIncome > 0 || summary.totalExpenses > 0;
@@ -44,7 +44,7 @@ export function IncomeExpenseChart({
       </CardHeader>
       <CardContent>
         {!hasData ? (
-          <div className="flex h-64 items-center justify-center text-sm text-[#64748B]">
+          <div className="flex h-64 items-center justify-center text-sm text-[#9CA3AF]">
             Belum ada data pada periode ini.
           </div>
         ) : (
@@ -54,15 +54,15 @@ export function IncomeExpenseChart({
                 data={data}
                 margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#2E3038" />
                 <XAxis
                   dataKey="name"
-                  tick={{ fill: "#64748B", fontSize: 12 }}
-                  axisLine={{ stroke: "#E2E8F0" }}
+                  tick={{ fill: "#9CA3AF", fontSize: 12 }}
+                  axisLine={{ stroke: "#2E3038" }}
                 />
                 <YAxis
-                  tick={{ fill: "#64748B", fontSize: 11 }}
-                  axisLine={{ stroke: "#E2E8F0" }}
+                  tick={{ fill: "#6B7280", fontSize: 11 }}
+                  axisLine={{ stroke: "#2E3038" }}
                   width={72}
                   tickFormatter={(v: number) =>
                     new Intl.NumberFormat("id-ID", {
@@ -72,17 +72,20 @@ export function IncomeExpenseChart({
                   }
                 />
                 <Tooltip
+                  cursor={{ fill: "rgba(255,255,255,0.04)" }}
                   formatter={(value) => [
                     formatCurrency(Number(value ?? 0), currency),
                     "Nominal",
                   ]}
                   contentStyle={{
-                    borderRadius: "8px",
-                    borderColor: "#E2E8F0",
+                    backgroundColor: "#1E1F24",
+                    borderRadius: "10px",
+                    borderColor: "#2E3038",
+                    color: "#F8FAFC",
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={72}>
+                <Bar dataKey="value" radius={[8, 8, 0, 0]} maxBarSize={64}>
                   {data.map((entry) => (
                     <Cell key={entry.name} fill={entry.color} />
                   ))}

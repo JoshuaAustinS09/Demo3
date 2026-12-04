@@ -28,7 +28,7 @@ export function ExpenseDistributionChart({
       </CardHeader>
       <CardContent>
         {items.length === 0 ? (
-          <div className="flex h-64 items-center justify-center text-sm text-[#64748B]">
+          <div className="flex h-64 items-center justify-center text-sm text-[#9CA3AF]">
             Belum ada pengeluaran pada periode ini.
           </div>
         ) : (
@@ -44,7 +44,9 @@ export function ExpenseDistributionChart({
                     cy="50%"
                     innerRadius={48}
                     outerRadius={80}
-                    paddingAngle={2}
+                    paddingAngle={3}
+                    stroke="#1E1F24"
+                    strokeWidth={2}
                   >
                     {items.map((entry) => (
                       <Cell key={entry.categoryId} fill={entry.color} />
@@ -55,10 +57,13 @@ export function ExpenseDistributionChart({
                       formatCurrency(Number(value ?? 0), currency)
                     }
                     contentStyle={{
-                      borderRadius: "8px",
-                      borderColor: "#E2E8F0",
+                      backgroundColor: "#1E1F24",
+                      borderRadius: "10px",
+                      borderColor: "#2E3038",
+                      color: "#F8FAFC",
                       fontSize: "12px",
                     }}
+                    itemStyle={{ color: "#F8FAFC" }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -75,15 +80,15 @@ export function ExpenseDistributionChart({
                       className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: item.color }}
                     />
-                    <span className="truncate text-[#334155]">
+                    <span className="truncate text-[#9CA3AF]">
                       {item.name}
                     </span>
                   </div>
                   <div className="shrink-0 text-right tabular-nums">
-                    <span className="font-medium text-[#172B4D]">
+                    <span className="font-medium text-[#F8FAFC]">
                       {item.percentage}%
                     </span>
-                    <span className="ml-2 text-xs text-[#64748B]">
+                    <span className="ml-2 text-xs text-[#6B7280]">
                       ({formatCurrency(item.amount, currency)})
                     </span>
                   </div>

@@ -13,7 +13,7 @@ export function AppLayout() {
   const { status, error, retryInitialization, recoverSession } = useWorkspace();
 
   return (
-    <div className="flex min-h-screen bg-[#F8FAFC] text-[#172B4D]">
+    <div className="flex min-h-screen bg-[#121316] text-[#F8FAFC]">
       <Sidebar
         collapsed={tabletCollapsed}
         onToggleCollapse={() => setTabletCollapsed((prev) => !prev)}
@@ -23,12 +23,12 @@ export function AppLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Mobile Top Bar */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 md:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#2E3038] bg-[#18191D] px-4 md:hidden">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-[#2563EB] text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7B78FF] text-white">
               <Wallet className="h-4 w-4" />
             </div>
-            <span className="font-display text-base font-bold tracking-tight text-[#172B4D]">
+            <span className="font-display text-base font-bold tracking-tight text-[#F8FAFC]">
               Finora
             </span>
           </div>
@@ -36,7 +36,7 @@ export function AppLayout() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Buka menu navigasi"
-            className="rounded-md border border-[#E2E8F0] p-1.5 text-[#334155] hover:bg-[#F1F5F9]"
+            className="rounded-lg border border-[#2E3038] bg-[#262830] p-1.5 text-[#F8FAFC] hover:bg-[#2E3038]"
           >
             <Menu className="h-5 w-5" />
           </button>
