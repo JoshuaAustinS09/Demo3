@@ -73,6 +73,8 @@ export function MonthlyTrendChart({ items, currency }: MonthlyTrendChartProps) {
                     color: "#F8FAFC",
                     fontSize: "12px",
                   }}
+                  labelStyle={{ color: "#9CA3AF", marginBottom: "4px" }}
+                  itemStyle={{ color: "#F8FAFC" }}
                 />
                 <Legend wrapperStyle={{ fontSize: "12px", color: "#9CA3AF" }} />
                 <Line

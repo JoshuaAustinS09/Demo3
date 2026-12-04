@@ -84,6 +84,8 @@ export function IncomeExpenseChart({
                     color: "#F8FAFC",
                     fontSize: "12px",
                   }}
+                  labelStyle={{ color: "#9CA3AF", marginBottom: "4px" }}
+                  itemStyle={{ color: "#F8FAFC" }}
                 />
                 <Bar dataKey="value" radius={[8, 8, 0, 0]} maxBarSize={64}>
                   {data.map((entry) => (

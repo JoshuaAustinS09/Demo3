@@ -63,6 +63,7 @@ export function ExpenseDistributionChart({
                       color: "#F8FAFC",
                       fontSize: "12px",
                     }}
+                    labelStyle={{ color: "#9CA3AF", marginBottom: "4px" }}
                     itemStyle={{ color: "#F8FAFC" }}
                   />
                 </PieChart>
