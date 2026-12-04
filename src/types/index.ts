@@ -27,6 +27,10 @@ export interface Category {
   created_at: string;
 }
 
+export interface CategoryWithCount extends Category {
+  transaction_count: number;
+}
+
 export interface Transaction {
   id: string;
   workspace_id: string;
@@ -38,4 +42,27 @@ export interface Transaction {
   notes: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface TransactionWithCategory extends Transaction {
+  category: Pick<Category, "id" | "name" | "type" | "color"> | null;
+}
+
+export interface TransactionFiltersState {
+  search: string;
+  type: "All" | TransactionType;
+  categoryId: string;
+  dateFrom: string;
+  dateTo: string;
+  sortBy: "date" | "amount";
+  sortOrder: "asc" | "desc";
+  page: number;
+  pageSize: number;
+}
+
+export interface PaginatedResult<T> {
+  items: T[];
+  total: number;
+  page: number;
+  pageSize: number;
 }

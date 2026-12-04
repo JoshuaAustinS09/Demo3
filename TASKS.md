@@ -25,17 +25,17 @@ Dokumen ini berisi daftar tugas pengembangan **Finora – Sistem Manajemen Keuan
 - [x] Implementasi Supabase Anonymous Authentication dan alur pemulihan sesi.
 - [x] Konfigurasi pembuatan workspace otomatis saat pengunjung baru masuk.
 - [x] Implementasi kebijakan **Row Level Security (RLS)** untuk isolasi workspace.
-- [ ] Menguji isolasi workspace (Pengunjung A tidak dapat mengakses/mengubah data Pengunjung B) dan pemeriksaan bug Phase 2.
+- [x] Menguji isolasi workspace (Pengunjung A tidak dapat mengakses/mengubah data Pengunjung B) dan pemeriksaan bug Phase 2.
 
 ---
 
 ## Phase 3: Transaction Management
-- [ ] Implementasi layanan & UI pengelolaan **Categories** (CRUD kategori Income & Expense, warna kategori, jumlah transaksi per kategori, perlindungan hapus kategori yang masih dipakai).
-- [ ] Implementasi layanan & UI **CRUD Transaksi** (tambah pemasukan/pengeluaran, edit transaksi, hapus transaksi dengan confirmation dialog).
-- [ ] Implementasi validasi transaksi (`amount > 0`, deskripsi wajib, tipe valid, kategori sesuai tipe, tanggal valid, pesan error ramah pengguna).
-- [ ] Implementasi pencarian deskripsi, filter (rentang tanggal, kategori, tipe), serta tombol hapus seluruh filter aktif.
-- [ ] Implementasi sorting (tanggal & nominal), pagination, dan toast notifications.
-- [ ] Pemeriksaan bug menyeluruh Phase 3 (termasuk empty state, invalid input, boundary values, dan integrasi dengan Categories).
+- [x] Implementasi layanan & UI pengelolaan **Categories** (CRUD kategori Income & Expense, warna kategori, jumlah transaksi per kategori, perlindungan hapus kategori yang masih dipakai).
+- [x] Implementasi layanan & UI **CRUD Transaksi** (tambah pemasukan/pengeluaran, edit transaksi, hapus transaksi dengan confirmation dialog).
+- [x] Implementasi validasi transaksi (`amount > 0`, deskripsi wajib, tipe valid, kategori sesuai tipe, tanggal valid, pesan error ramah pengguna).
+- [x] Implementasi pencarian deskripsi, filter (rentang tanggal, kategori, tipe), serta tombol hapus seluruh filter aktif.
+- [x] Implementasi sorting (tanggal & nominal), pagination, dan toast notifications.
+- [x] Pemeriksaan bug menyeluruh Phase 3 (termasuk empty state, invalid input, boundary values, dan integrasi dengan Categories).
 
 ---
 
