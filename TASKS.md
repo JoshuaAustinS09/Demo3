@@ -52,12 +52,12 @@ Dokumen ini berisi daftar tugas pengembangan **Finora – Sistem Manajemen Keuan
 ---
 
 ## Phase 5: Financial Reports
-- [ ] Implementasi halaman laporan keuangan bulanan (Total Income, Total Expenses, Net Income).
-- [ ] Implementasi perbandingan pemasukan dan pengeluaran antarperiode.
-- [ ] Implementasi analisis pengeluaran per kategori (kategori pengeluaran terbesar & persentase distribusi).
-- [ ] Implementasi visualisasi tren bulanan (pemasukan, pengeluaran, net income).
-- [ ] Implementasi fitur **Export CSV** (mengikuti filter aktif, kolom relevan, format tanggal & mata uang sesuai, kompatibel dengan aplikasi spreadsheet).
-- [ ] Pemeriksaan bug Phase 5 (akurasi laporan, hasil CSV pada data normal & kosong).
+- [x] Implementasi halaman laporan keuangan bulanan (Total Income, Total Expenses, Net Income).
+- [x] Implementasi perbandingan pemasukan dan pengeluaran antarperiode.
+- [x] Implementasi analisis pengeluaran per kategori (kategori pengeluaran terbesar & persentase distribusi).
+- [x] Implementasi visualisasi tren bulanan (pemasukan, pengeluaran, net income).
+- [x] Implementasi fitur **Export CSV** (mengikuti filter aktif, kolom relevan, format tanggal & mata uang sesuai, kompatibel dengan aplikasi spreadsheet).
+- [x] Pemeriksaan bug Phase 5 (akurasi laporan, hasil CSV pada data normal & kosong).
 
 ---
 

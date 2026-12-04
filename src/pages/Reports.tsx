@@ -1,17 +1,210 @@
+import { Download } from "lucide-react";
+import { toast } from "sonner";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { PageHeader } from "@/components/shared/PageHeader";
-import { EmptyState } from "@/components/shared/EmptyState";
+import { Button } from "@/components/shared/Button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/shared/Card";
+import { Skeleton } from "@/components/shared/Skeleton";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { SummaryCards } from "@/components/dashboard/SummaryCards";
+import { MonthlyTrendChart } from "@/components/dashboard/MonthlyTrendChart";
+import { MonthlySummaryTable } from "@/components/reports/MonthlySummaryTable";
+import { CategoryExpenseAnalysis } from "@/components/reports/CategoryExpenseAnalysis";
+import { useWorkspace } from "@/hooks/useWorkspace";
+import { useReportsData } from "@/hooks/useReportsData";
+import { REPORT_PERIOD_OPTIONS } from "@/utils/finance";
+import { formatCurrency, getTodayJakartaDate } from "@/utils/formatters";
+import { buildTransactionsCsv, downloadCsvFile } from "@/utils/csvExport";
+import type { ReportPeriod, TransactionType } from "@/types";
 
 export function Reports() {
+  const { workspace } = useWorkspace();
+  const currency = workspace?.currency ?? "IDR";
+  const {
+    period,
+    setPeriod,
+    typeFilter,
+    setTypeFilter,
+    filteredTransactions,
+    summary,
+    monthlyTrend,
+    expenseByCategory,
+    topExpenseCategory,
+    loading,
+    error,
+    refetch,
+  } = useReportsData();
+
+  const handleExportCsv = () => {
+    if (filteredTransactions.length === 0) {
+      toast.info("Tidak ada data transaksi untuk diekspor pada filter ini.");
+      return;
+    }
+
+    const csv = buildTransactionsCsv(filteredTransactions, currency);
+    const filename = `finora-laporan-${getTodayJakartaDate()}.csv`;
+    downloadCsvFile(filename, csv);
+    toast.success(`Berhasil mengekspor ${filteredTransactions.length} transaksi ke CSV.`);
+  };
+
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
         title="Reports"
-        description="Laporan keuangan bulanan, analisis kategori, dan ekspor CSV."
+        description="Laporan keuangan bulanan, perbandingan antarperiode, analisis kategori, dan ekspor CSV."
+        action={
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              aria-label="Filter periode laporan"
+              value={period}
+              onChange={(e) => setPeriod(e.target.value as ReportPeriod)}
+              className="h-9 rounded-md border border-[#E2E8F0] bg-white px-3 text-sm font-medium text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+            >
+              {REPORT_PERIOD_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Filter tipe laporan"
+              value={typeFilter}
+              onChange={(e) =>
+                setTypeFilter(e.target.value as "All" | TransactionType)
+              }
+              className="h-9 rounded-md border border-[#E2E8F0] bg-white px-3 text-sm font-medium text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+            >
+              <option value="All">Semua Tipe</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
+            </select>
+
+            <Button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={loading || filteredTransactions.length === 0}
+            >
+              <Download className="h-4 w-4" />
+              Export CSV
+            </Button>
+          </div>
+        }
       />
-      <EmptyState
-        title="Laporan keuangan belum tersedia"
-        description="Laporan bulanan, tren keuangan, dan ekspor CSV akan diimplementasikan pada Phase 5."
-      />
+
+      {loading ? (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Skeleton className="h-28 w-full" />
+            <Skeleton className="h-28 w-full" />
+            <Skeleton className="h-28 w-full" />
+            <Skeleton className="h-28 w-full" />
+          </div>
+          <Skeleton className="h-72 w-full" />
+          <Skeleton className="h-72 w-full" />
+        </div>
+      ) : error ? (
+        <ErrorState description={error} onRetry={() => void refetch()} />
+      ) : (
+        <>
+          <SummaryCards summary={summary} currency={currency} />
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Perbandingan Antarbulan</CardTitle>
+                <CardDescription>
+                  Perbandingan pemasukan dan pengeluaran per bulan pada periode terpilih.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {monthlyTrend.length === 0 ? (
+                  <div className="flex h-64 items-center justify-center text-sm text-[#64748B]">
+                    Belum ada data perbandingan pada filter ini.
+                  </div>
+                ) : (
+                  <div className="h-64 w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart
+                        data={monthlyTrend}
+                        margin={{ top: 10, right: 12, left: 0, bottom: 0 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                        <XAxis
+                          dataKey="monthLabel"
+                          tick={{ fill: "#64748B", fontSize: 12 }}
+                          axisLine={{ stroke: "#E2E8F0" }}
+                        />
+                        <YAxis
+                          tick={{ fill: "#64748B", fontSize: 11 }}
+                          axisLine={{ stroke: "#E2E8F0" }}
+                          width={72}
+                          tickFormatter={(v: number) =>
+                            new Intl.NumberFormat("id-ID", {
+                              notation: "compact",
+                              compactDisplay: "short",
+                            }).format(v)
+                          }
+                        />
+                        <Tooltip
+                          formatter={(value, name) => [
+                            formatCurrency(Number(value ?? 0), currency),
+                            String(name),
+                          ]}
+                          contentStyle={{
+                            borderRadius: "8px",
+                            borderColor: "#E2E8F0",
+                            fontSize: "12px",
+                          }}
+                        />
+                        <Legend wrapperStyle={{ fontSize: "12px" }} />
+                        <Bar
+                          dataKey="income"
+                          name="Pemasukan"
+                          fill="#16A34A"
+                          radius={[4, 4, 0, 0]}
+                        />
+                        <Bar
+                          dataKey="expense"
+                          name="Pengeluaran"
+                          fill="#DC2626"
+                          radius={[4, 4, 0, 0]}
+                        />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            <MonthlyTrendChart items={monthlyTrend} currency={currency} />
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <MonthlySummaryTable items={monthlyTrend} currency={currency} />
+            <CategoryExpenseAnalysis
+              items={expenseByCategory}
+              topCategory={topExpenseCategory}
+              currency={currency}
+            />
+          </div>
+        </>
+      )}
     </div>
   );
 }
