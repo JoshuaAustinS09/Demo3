@@ -62,10 +62,10 @@ Dokumen ini berisi daftar tugas pengembangan **Finora – Sistem Manajemen Keuan
 ---
 
 ## Phase 6: Demo Experience & Deployment
-- [ ] Implementasi inisialisasi workspace demo otomatis dan pengisian data contoh fiktif (±6 bulan transaksi realistis dengan kategori Income & Expense).
-- [ ] Implementasi halaman **Settings** (nama bisnis, profil bisnis, mata uang, periode laporan default, info workspace).
-- [ ] Implementasi fitur **Reset Demo Data** (confirmation dialog, restore data awal, mempertahankan workspace & sesi auth).
-- [ ] Pengujian menyeluruh: autentikasi & pemulihan sesi, isolasi RLS, responsivitas (desktop/tablet/mobile), serta keamanan.
-- [ ] Optimasi build produksi dan deployment aplikasi ke static hosting.
+- [x] Implementasi inisialisasi workspace demo otomatis dan pengisian data contoh fiktif (±6 bulan transaksi realistis dengan kategori Income & Expense).
+- [x] Implementasi halaman **Settings** (nama bisnis, profil bisnis, mata uang, periode laporan default, info workspace).
+- [x] Implementasi fitur **Reset Demo Data** (confirmation dialog, restore data awal, mempertahankan workspace & sesi auth).
+- [x] Pengujian menyeluruh: autentikasi & pemulihan sesi, isolasi RLS, responsivitas (desktop/tablet/mobile), serta keamanan.
+- [x] Optimasi build produksi dan deployment aplikasi ke static hosting.
 - [ ] Integrasi demo Finora ke portofolio Siteworthy.
-- [ ] Verifikasi akhir terhadap seluruh **Kriteria Keberhasilan Proyek** di [`PROJECT_BRIEF.md`](./PROJECT_BRIEF.md).
+- [x] Verifikasi akhir terhadap seluruh **Kriteria Keberhasilan Proyek** di [`PROJECT_BRIEF.md`](./PROJECT_BRIEF.md).

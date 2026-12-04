@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { RotateCcw, Save } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/shared/PageHeader";
 import {
@@ -12,98 +13,264 @@ import { Button } from "@/components/shared/Button";
 import { ConfirmationDialog } from "@/components/shared/ConfirmationDialog";
 import { Badge } from "@/components/shared/Badge";
 import { useWorkspace } from "@/hooks/useWorkspace";
+import { updateWorkspaceSettings } from "@/services/workspaceService";
+import { resetDemoWorkspace } from "@/services/demoSeedService";
+import { REPORT_PERIOD_OPTIONS } from "@/utils/finance";
+import { formatDate } from "@/utils/formatters";
+import type { ReportPeriod } from "@/types";
+
+const CURRENCY_OPTIONS = [
+  { value: "IDR", label: "IDR — Rupiah Indonesia" },
+  { value: "USD", label: "USD — US Dollar" },
+  { value: "SGD", label: "SGD — Singapore Dollar" },
+  { value: "MYR", label: "MYR — Malaysian Ringgit" },
+];
 
 export function Settings() {
-  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
-  const { workspace, userId, recoverSession } = useWorkspace();
+  const { workspace, userId, refreshWorkspace, recoverSession } = useWorkspace();
 
-  const handlePreviewReset = () => {
-    setConfirmResetOpen(false);
-    toast.info(
-      "Reset Demo Data akan mengembalikan data transaksi & kategori pada Phase 6.",
-    );
+  const [name, setName] = useState("");
+  const [businessProfile, setBusinessProfile] = useState("");
+  const [currency, setCurrency] = useState("IDR");
+  const [defaultPeriod, setDefaultPeriod] = useState<ReportPeriod>("this_month");
+  const [saving, setSaving] = useState(false);
+
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+  const [resetting, setResetting] = useState(false);
+
+  useEffect(() => {
+    if (workspace) {
+      setName(workspace.name);
+      setBusinessProfile(workspace.business_profile);
+      setCurrency(workspace.currency);
+      setDefaultPeriod(workspace.default_report_period);
+    }
+  }, [workspace]);
+
+  const handleSaveSettings = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!workspace) return;
+    if (!name.trim()) {
+      toast.error("Nama bisnis tidak boleh kosong.");
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await updateWorkspaceSettings(workspace.id, {
+        name,
+        business_profile: businessProfile,
+        currency,
+        default_report_period: defaultPeriod,
+      });
+      await refreshWorkspace();
+      toast.success("Pengaturan workspace berhasil disimpan.");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Gagal menyimpan pengaturan.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleConfirmReset = async () => {
+    if (!workspace) return;
+    setResetting(true);
+    try {
+      await resetDemoWorkspace(workspace.id);
+      await refreshWorkspace();
+      setConfirmResetOpen(false);
+      toast.success("Data demo berhasil dikembalikan ke kondisi awal.");
+    } catch (err) {
+      toast.error(
+        err instanceof Error ? err.message : "Gagal mereset data demo.",
+      );
+    } finally {
+      setResetting(false);
+    }
   };
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader
         title="Settings"
-        description="Konfigurasi workspace bisnis, mata uang, dan pengaturan demo."
+        description="Kelola profil bisnis, mata uang, periode laporan default, dan data demo."
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Informasi Workspace Aktif</CardTitle>
+            <CardTitle>Pengaturan Bisnis &amp; Laporan</CardTitle>
             <CardDescription>
-              Sesi demo terisolasi otomatis menggunakan Supabase Anonymous Auth &amp; RLS.
+              Sesuaikan identitas bisnis, mata uang, dan periode laporan default.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3 text-sm">
-            <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
-              <span className="text-[#64748B]">Nama Bisnis</span>
-              <span className="font-medium text-[#172B4D]">
-                {workspace?.name ?? "-"}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
-              <span className="text-[#64748B]">Workspace ID</span>
-              <span className="truncate font-mono text-xs text-[#334155]">
-                {workspace?.id ?? "-"}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
-              <span className="text-[#64748B]">User ID (Anonim)</span>
-              <span className="truncate font-mono text-xs text-[#334155]">
-                {userId ?? "-"}
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
-              <span className="text-[#64748B]">Mata Uang Default</span>
-              <Badge variant="primary">
-                {workspace?.currency ?? "IDR"} (id-ID)
-              </Badge>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[#64748B]">Zona Waktu</span>
-              <span className="font-medium text-[#172B4D]">Asia/Jakarta</span>
-            </div>
+          <CardContent>
+            <form
+              onSubmit={(e) => void handleSaveSettings(e)}
+              className="space-y-4"
+            >
+              <div>
+                <label
+                  htmlFor="ws-name"
+                  className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                >
+                  Nama Bisnis
+                </label>
+                <input
+                  id="ws-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Contoh: Kedai Kopi Nusantara"
+                  className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="ws-profile"
+                  className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                >
+                  Profil / Bidang Usaha
+                </label>
+                <input
+                  id="ws-profile"
+                  type="text"
+                  value={businessProfile}
+                  onChange={(e) => setBusinessProfile(e.target.value)}
+                  placeholder="Contoh: UMKM Kafe & Kuliner"
+                  className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="ws-currency"
+                    className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                  >
+                    Mata Uang
+                  </label>
+                  <select
+                    id="ws-currency"
+                    value={currency}
+                    onChange={(e) => setCurrency(e.target.value)}
+                    className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                  >
+                    {CURRENCY_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="ws-period"
+                    className="mb-1.5 block text-sm font-medium text-[#172B4D]"
+                  >
+                    Periode Default Dashboard
+                  </label>
+                  <select
+                    id="ws-period"
+                    value={defaultPeriod}
+                    onChange={(e) =>
+                      setDefaultPeriod(e.target.value as ReportPeriod)
+                    }
+                    className="h-10 w-full rounded-md border border-[#E2E8F0] bg-white px-3 text-sm text-[#172B4D] focus:border-[#2563EB] focus:outline-none"
+                  >
+                    {REPORT_PERIOD_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <Button type="submit" disabled={saving}>
+                <Save className="h-4 w-4" />
+                {saving ? "Menyimpan..." : "Simpan Pengaturan"}
+              </Button>
+            </form>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Demo Workspace &amp; Pemulihan Sesi</CardTitle>
-            <CardDescription>
-              Kelola reset data demo atau buat sesi workspace terisolasi baru.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
-            <Button
-              type="button"
-              variant="destructive"
-              onClick={() => setConfirmResetOpen(true)}
-            >
-              Reset Demo Data
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => void recoverSession()}
-            >
-              Buat Sesi Demo Baru
-            </Button>
-          </CardContent>
-        </Card>
+        <div className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Informasi Workspace Aktif</CardTitle>
+              <CardDescription>
+                Sesi demo terisolasi otomatis menggunakan Supabase Anonymous Auth &amp; RLS.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm">
+              <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
+                <span className="text-[#64748B]">Workspace ID</span>
+                <span className="truncate font-mono text-xs text-[#334155]">
+                  {workspace?.id ?? "-"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
+                <span className="text-[#64748B]">User ID (Anonim)</span>
+                <span className="truncate font-mono text-xs text-[#334155]">
+                  {userId ?? "-"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2">
+                <span className="text-[#64748B]">Dibuat Pada</span>
+                <span className="font-medium text-[#172B4D]">
+                  {workspace?.created_at
+                    ? formatDate(workspace.created_at.slice(0, 10))
+                    : "-"}
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[#64748B]">Zona Waktu &amp; Locale</span>
+                <Badge variant="primary">Asia/Jakarta (id-ID)</Badge>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Reset Demo Data</CardTitle>
+              <CardDescription>
+                Kembalikan transaksi &amp; kategori ke data contoh awal (6 bulan) sambil mempertahankan sesi Anda.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-3">
+              <Button
+                type="button"
+                variant="destructive"
+                onClick={() => setConfirmResetOpen(true)}
+              >
+                <RotateCcw className="h-4 w-4" />
+                Reset Demo Data
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => void recoverSession()}
+              >
+                Buat Sesi Demo Baru
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       </div>
 
       <ConfirmationDialog
         open={confirmResetOpen}
         onOpenChange={setConfirmResetOpen}
         title="Reset Demo Data?"
-        description="Tindakan ini akan mengembalikan seluruh data workspace ke data contoh awal. Fitur pengisian & reset data contoh akan aktif penuh pada Phase 6."
+        description="Seluruh perubahan transaksi dan kategori Anda akan dihapus dan diganti dengan data contoh awal (6 bulan). Workspace dan sesi Anda tetap dipertahankan."
         confirmLabel="Ya, Reset Data"
-        onConfirm={handlePreviewReset}
+        isLoading={resetting}
+        onConfirm={() => void handleConfirmReset()}
       />
     </div>
   );
